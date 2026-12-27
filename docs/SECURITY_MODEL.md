@@ -1,0 +1,3 @@
+The authenticated principal is a private workspace UUID resolved from a session digest. The repository UUID is always checked under that principal before reading chunks. MCP resolves the same context. Graph hits are rejoined against the allowed snapshot. JourneyTest covers identity separation and revocation. The operator must trust every local account with the configured Git source. Read ../SECURITY.md before use.
+
+Evidence.file matches workspace, repository, revision and exact path. ToolRun revalidates every returned line range against indexed_files before optional model use. Review cannot select another host. GitHub data uses a separate fixed host with no authentication forwarding.

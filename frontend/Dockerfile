@@ -1,0 +1,10 @@
+FROM node:24.15.0-alpine AS build
+WORKDIR /build
+COPY package*.json .
+RUN npm ci
+COPY index.html tsconfig.json vite.config.ts ./
+COPY src src
+RUN npm run build
+FROM nginxinc/nginx-unprivileged:1.28.0-alpine
+COPY --from=build /build/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf

@@ -1,0 +1,67 @@
+services:
+  postgres:
+    mem_limit: 192m
+    cpus: 1
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_USER: ray
+      POSTGRES_DB: ray
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    command: ["postgres","-c","shared_buffers=24MB","-c","max_connections=12"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U ray -d ray"]
+      interval: 5s
+      retries: 15
+  graph:
+    mem_limit: 640m
+    cpus: 1
+    image: neo4j:5.26.0-community
+    environment:
+      NEO4J_AUTH: neo4j/${GRAPH_PASSWORD:?set GRAPH_PASSWORD}
+      NEO4J_server_memory_heap_initial__size: 128m
+      NEO4J_server_memory_heap_max__size: 192m
+      NEO4J_server_memory_pagecache_size: 32m
+      NEO4J_dbms_usage__report_enabled: "false"
+    volumes: [graphdata:/data]
+    healthcheck:
+      test: ["CMD-SHELL","bash -c ': </dev/tcp/127.0.0.1/7687'"]
+      interval: 10s
+      retries: 15
+  backend:
+    mem_limit: 448m
+    cpus: 1
+    build: backend
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf "GET /actuator/health HTTP/1.0\r\n\r\n" >&3 && grep -q UP <&3'
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_PROFILES_ACTIVE: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ray
+      DB_PASSWORD: ${DB_PASSWORD}
+      RAY_GRAPH: bolt://graph:7687
+      GRAPH_PASSWORD: ${GRAPH_PASSWORD}
+      RAY_ROOT: /fixture
+    volumes: ["./.cache/fixture:/fixture:ro"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      graph: {condition: service_healthy}
+  frontend:
+    mem_limit: 64m
+    build: frontend
+    ports: ["127.0.0.1:5173:8080"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-q","-O","/dev/null","http://127.0.0.1:8080/"]
+      interval: 10s
+      retries: 8
+volumes:
+  pgdata:
+  graphdata:

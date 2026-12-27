@@ -1,0 +1,3 @@
+# Scope and limitations
+
+See [release evidence](docs/RELEASE.md). This is a local engineering demonstration. Source is untrusted. Keep provider access off by default. Secret patterns are incomplete. Sessions and database volumes require a trusted machine. Indexing reads Git objects and never runs imported builds. Large projects are bounded. Graph projection can lag. The evaluation has one positive filename per query, limited negative cases and a tiny live sample. Full Java compiler resolution, general-purpose test synthesis, remote PR ingestion, high availability, exhaustive browser coverage and production authentication remain outside the verified scope.

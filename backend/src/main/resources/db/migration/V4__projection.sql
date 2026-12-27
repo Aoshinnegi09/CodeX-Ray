@@ -1,0 +1,1 @@
+create table projections(repo uuid primary key, revision varchar(64), attempts int default 0);

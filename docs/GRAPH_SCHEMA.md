@@ -1,0 +1,4 @@
+# Graph projection
+A Code node carries a unique chunk key, repository UUID, immutable revision, file, line bounds, symbol, kind and invocation names. A CALLS edge records an inferred target based on a matching method name. Cypher is parameterized, and projection caps links at 12,000. Search requests sixteen adjacent IDs for a repository, revision and symbol. Returned IDs must occur in the authorized SQL snapshot. Local traversal is capped at two rounds. The response uncertainty field reports whether Neo4j contributed.
+
+A SQL projection row is queued with the published revision. Failure delays replay by 30 seconds. An updated branch replaces its pending row. A tombstone uses a null revision and asks Neo4j to delete the repository. Repeating a projection rebuilds the same scoped graph. StoresIT simulates a failed driver connection, advances the retry deadline and verifies replay, replacement and deletion. No distributed transaction or multi-worker lease is provided.

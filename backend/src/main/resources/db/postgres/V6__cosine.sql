@@ -1,0 +1,1 @@
+create index chunk_cosine on chunks using hnsw (embedding vector_cosine_ops) with (m=8, ef_construction=32);

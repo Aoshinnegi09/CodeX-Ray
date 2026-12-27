@@ -1,0 +1,9 @@
+.env
+.cache/
+data/
+target/
+node_modules/
+dist/
+*.zip
+*.log
+*.mv.db

@@ -1,0 +1,1 @@
+alter table repos add column model_id varchar(100);

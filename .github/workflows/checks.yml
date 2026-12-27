@@ -1,0 +1,37 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: cd backend && sh mvnw -B -ntp verify
+      - run: cd frontend && npm ci && npm audit --audit-level=high && npm run build
+      - name: Browser journey on an isolated demo
+        run: |
+          pwsh ./scripts/demo.ps1
+          cd backend
+          java -Xmx384m -jar target/codexray-0.1.0.jar > ../api.log 2>&1 &
+          cd ../frontend
+          npm run dev > ../ui.log 2>&1 &
+          curl --retry 40 --retry-delay 2 --retry-connrefused --fail http://127.0.0.1:8080/actuator/health
+          node journey.mjs
+      - name: Exercise live SQL and graph projection
+        shell: pwsh
+        run: ./scripts/stores.ps1 both
+      - run: docker build backend && docker build frontend
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          skip-dirs: .cache,backend/target,frontend/node_modules
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          exit-code: '1'

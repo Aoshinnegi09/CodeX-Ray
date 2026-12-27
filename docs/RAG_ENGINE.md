@@ -1,0 +1,4 @@
+# Retrieval
+Search.words keeps intact identifiers alongside camel-case components. Keyword ranking counts matched terms and separately ranks exact identifiers. PostgreSQL adds a simple-dictionary full-text rank. Test vectors normalize a 256-bin token histogram. Postgres ranks via cosine distance. RRF sums 1/(60+rank) over the first 40 results per list. Scores are ordering signals only.
+
+GRAPH starts from two candidates and explores at most two rounds and sixteen name-based links. A match on spelling is an inference. Select at most six distinct body hashes and 8,000 source characters. This character budget is not a tokenizer. A missing camel-case identifier suppresses results. Zero lexical overlap suppresses test hash vectors only. That guard can reject valid paraphrases. Excerpts come directly from stored chunks, with a shared commit and repository. Search is extractive. Saved reviews may use the configured Spring AI client and quote validator.

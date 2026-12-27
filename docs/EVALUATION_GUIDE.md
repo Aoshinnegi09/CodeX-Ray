@@ -1,0 +1,2 @@
+# Reproduction
+Run scripts/benchmark.ps1 after setup. EvaluationTest reads evaluation/datasets/orders.tsv and backend.tsv, creates an H2 dataset for each and reports backend/target/orders-metrics.md and backend-metrics.md. The second column names one expected file or a dash for abstention. Source equality checks run after timing. Run scripts/test.ps1 for the indexing trial and coverage. Read ../BENCHMARKS.md for interpretation and limitations.

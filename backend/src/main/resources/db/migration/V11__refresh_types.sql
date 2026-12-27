@@ -1,0 +1,1 @@
+update indexed_files set analyzed=false;

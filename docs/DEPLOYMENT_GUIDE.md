@@ -1,0 +1,24 @@
+# Configuration
+Run scripts/demo.ps1 before Compose. Copy .env.example to .env and generate unique long DB_PASSWORD and GRAPH_PASSWORD values. Run scripts/start.ps1 -Docker and scripts/stop.ps1 -Docker. Persistent volumes retain credentials on first initialization. Only the UI is published on loopback. Do not run native and Compose stacks together.
+
+For isolated verification use scripts/stores.ps1 pg or scripts/stores.ps1 graph. With adequate memory use scripts/stores.ps1 both. Test services have random names, fresh ephemeral volumes, generated credentials and dynamic loopback ports. The script stops only these containers. It invokes Docker directly. No Testcontainers dependency is needed.
+
+Native SQL profile uses SPRING_PROFILES_ACTIVE=postgres, DB_PASSWORD and SPRING_DATASOURCE_URL. RAY_GRAPH is a trusted Bolt URI. GRAPH_PASSWORD belongs to neo4j. RAY_ROOT is one operator-approved repository. Use a public fixture only.
+
+## Optional external AI
+The default RAY_PROVIDER is offline. A controlled live test passed. See GEMINI_VERIFICATION.md. No cloud credential is needed to run tests. External inference is intended only for a controlled fixture with explicit transmission approval. Provider availability, charges and account quotas must be checked separately.
+
+1. Use a process-scoped GEMINI_API_KEY from a secret manager. scripts/gemini-check.ps1 lists stable candidate IDs via a metadata GET. It does not generate text or confirm billing. Verify free-tier status in AI Studio and leave inference disabled when uncertain. See [model pricing](https://ai.google.dev/gemini-api/docs/pricing) and [compatibility API](https://ai.google.dev/gemini-api/docs/openai).
+2. After verification, set RAY_PROVIDER to gemini and set RAY_CHAT_MODEL and RAY_EMBEDDING_MODEL to the authorized catalog IDs. Google documents gemini-3.1-flash-lite and gemini-embedding-001. Both were listed for the verified project and the selected embedding model returned 256 dimensions. Recheck account access before any new run. The adapter rejects mismatched vectors. An optional openai provider uses OPENAI_API_KEY and requires separate approval for billable requests.
+3. Use the native postgres profile and RAY_APPROVED_COMMIT set to the full approved Git SHA. No other revision may be embedded. Refresh the branch to replace incompatible vectors. The legacy RAY_CLOUD flag is deprecated. Clear it before using offline mode.
+4. The cloud path sends eligible source windows for embedding, query text for retrieval and up to three excerpts for a saved review. Calls share a process-local budget of 24 attempts per startup and no application retries. This is not a provider billing cap. Do not restart to defeat quotas. Keep project secrets out of indexed content and model input.
+5. ProviderTest verifies both Spring AI clients against a local HTTP fixture. The JSON explanation requires a valid excerpt number and verbatim quote. A verified quotation can accompany an incorrect inference. Human review is required.
+## Manual Gemini demo
+Windows PowerShell from the workspace root. Run scripts/demo.ps1 and scripts/test.ps1 on a new checkout. Then run .\scripts\gemini-demo.ps1 for a local preflight only. It uses the ProviderTest classpath and verifies the committed OrderService file and selected line ranges.
+
+Only after matching the key project ID in AI Studio and Cloud Billing, confirming Free and no linked billing account, and setting GEMINI_API_KEY in the Windows user environment, run .\scripts\gemini-demo.ps1 -ConfirmedFreeProject. The flag is a user attestation. Catalog visibility alone cannot verify charges. The script does not enable the application cloud profile. It checks two model IDs, embeds a fixed question and two public demo methods, compares cosine scores and checks a model quotation against the selected source. Failure stops the test. Do not retry without checking quotas. No credentials go in source or command arguments.
+
+## Repository permissions
+RAY_LOCAL_WORKSPACE can restrict indexing from the approved local root to a specific workspace UUID. Set it before allowing anyone else to register. Older imported snapshots must be deleted separately if access changes.
+
+Optional private GitHub imports require RAY_PRIVATE_REPO set to exactly owner/repo, RAY_PRIVATE_WORKSPACE set to one workspace UUID, and RAY_GITHUB_TOKEN supplied by the operator from a secret store. Use only an authorized repository and minimum read permissions. Requests are sent only to the fixed GitHub API origin without redirects. The adapter rejects cloud mode for this configured slug. The workspace administrator controls membership. No live private content was used in testing. Never place these values in Git or supply them through the browser.

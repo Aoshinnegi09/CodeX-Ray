@@ -1,0 +1,8 @@
+# Persistence
+Flyway V1 stores accounts, workspaces, sessions, repos, chunks and messages. Owner IDs link sessions to workspaces. Repository UUIDs partition chunks and messages, both deleted by cascade. Progress means entries visited during scan and chunk count at completion. V2 only runs in postgres and adds pgvector plus a GIN index. V3 tracks model identity on the repository. V4 stores durable projection and deletion requests independently of repo lifetime.
+
+Back up a stopped native instance by copying backend/data to encrypted storage. Restore into a stopped instance with the same application version. For PostgreSQL use pg_dump and restore into a fresh database with vector installed. Rebuild Neo4j from SQL by refreshing every branch. Revoke sessions after restore. Recovery steps have not been rehearsed.
+
+V5 adds projection retry scheduling. V6 creates an HNSW cosine index only on PostgreSQL. The production query currently uses exact scoped ranking. V7 stores file snapshots and run events. Both cascade on repository deletion. Refresh pre-V7 indexes before using the source viewer or /ask.
+
+V8 introduces workspace membership and per-session scope. The same migration adds one prior commit manifest per repository. V9 tracks analyzed Git files and stores declaration metadata. V10 adds conversation rows and optional message-to-thread links. Deleting a repository cascades through indexed content, history and derived metadata.
