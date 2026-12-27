@@ -13,3 +13,6 @@
 
 - Verified 256-dimensional Gemini embeddings and a source-quoted response in one controlled Java retrieval case (GeminiDemo and GEMINI_VERIFICATION.md).
 - Implemented 12 read-only MCP tools, four-hop change-impact traversal and server-sent conversation events. Verified isolation, indirect callers and exact line navigation with JUnit and Chrome (JourneyTest, ImpactTest and journey.mjs).
+- Built a Spring AI planner for five scoped Java review workflows and exercised two-step tool execution through an authenticated MCP server using a local model double.
+- Verified persistence of indexed revisions, graph retrieval and conversations across a four-service Docker Compose restart on Windows.
+- Measured 84.3% line coverage and 68.6% branch coverage across 28 passing Java tests using JaCoCo.

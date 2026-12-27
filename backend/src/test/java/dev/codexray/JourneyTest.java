@@ -114,7 +114,7 @@ class JourneyTest {
             assertTrue(request("GET",path+"/search?q=missingPayment",alice,"",200).contains("Insufficient"));
             for(String token:new String[]{alice,bob}) {
                 var transport=HttpClientStreamableHttpTransport.builder(base()).endpoint("/mcp").openConnectionOnStartup(false)
-                    .customizeRequest(r->r.header("Authorization","Bearer "+token)).build();
+                    .requestBuilder(java.net.http.HttpRequest.newBuilder().header("Authorization","Bearer "+token)).build();
                 try(var client=McpClient.sync(transport).requestTimeout(java.time.Duration.ofSeconds(6)).build()){
                     client.initialize();
                     assertTrue(client.listTools().tools().stream().anyMatch(t->t.name().equals("search_code")));
@@ -158,6 +158,18 @@ class JourneyTest {
             String delta=request("GET",path+"/changes",alice,"",200);
             assertTrue(delta.contains("cancelOrder") && delta.contains("removed") && delta.contains("added"),delta);
             request("GET",path+"/changes",bob,"",404);
+            String baseBranch="base"+System.nanoTime();
+            git.branchCreate().setName(baseBranch).setStartPoint(rev).call();
+            String other=json.readTree(request("POST","repos?branch="+baseBranch,alice,"",200)).asText();
+            for(int i=0;i<60;i++){
+                if(tools.db.queryForObject("select revision from repos where id=?",String.class,UUID.fromString(other))!=null)break;
+                Thread.sleep(200);
+            }
+            var comparison=json.readTree(request("GET",path+"/review/"+other,alice,"",200));
+            assertEquals(rev,comparison.path("from").asText());
+            assertTrue(comparison.path("changes").toString().contains("removed"));
+            assertTrue(comparison.path("affected").toString().contains("Order.cancelOrder()"));
+            request("DELETE","repos/"+other,alice,"",200);
             String ws=json.readTree(request("GET","workspaces",alice,"",200)).get(0).get("id").asText();
             String select="workspaces/"+ws+"/select";
             request("POST",select,bob,"",404);

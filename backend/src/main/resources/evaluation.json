@@ -7,8 +7,8 @@
                        "mrr":  0.943,
                        "ndcg":  0.958,
                        "abstained":  6,
-                       "median":  2.98,
-                       "p95":  5.87
+                       "median":  5.22,
+                       "p95":  7.73
                    },
                    {
                        "mode":  "VECTOR",
@@ -17,8 +17,8 @@
                        "mrr":  0.932,
                        "ndcg":  0.95,
                        "abstained":  6,
-                       "median":  2.92,
-                       "p95":  3.86
+                       "median":  3.41,
+                       "p95":  5.94
                    },
                    {
                        "mode":  "HYBRID",
@@ -27,8 +27,8 @@
                        "mrr":  0.943,
                        "ndcg":  0.958,
                        "abstained":  6,
-                       "median":  2.21,
-                       "p95":  3.46
+                       "median":  3.43,
+                       "p95":  5.23
                    },
                    {
                        "mode":  "GRAPH",
@@ -37,8 +37,8 @@
                        "mrr":  0.943,
                        "ndcg":  0.958,
                        "abstained":  6,
-                       "median":  1.98,
-                       "p95":  3.11
+                       "median":  2.89,
+                       "p95":  5.72
                    }
                ],
     "backend":  [
@@ -49,8 +49,8 @@
                         "mrr":  0.417,
                         "ndcg":  0.463,
                         "abstained":  2,
-                        "median":  15.63,
-                        "p95":  27.59
+                        "median":  16.68,
+                        "p95":  23.05
                     },
                     {
                         "mode":  "VECTOR",
@@ -59,8 +59,8 @@
                         "mrr":  0.167,
                         "ndcg":  0.2,
                         "abstained":  2,
-                        "median":  24.98,
-                        "p95":  36.24
+                        "median":  26.09,
+                        "p95":  35.57
                     },
                     {
                         "mode":  "HYBRID",
@@ -69,8 +69,8 @@
                         "mrr":  0.275,
                         "ndcg":  0.32,
                         "abstained":  2,
-                        "median":  24.01,
-                        "p95":  28.45
+                        "median":  24.86,
+                        "p95":  34.05
                     },
                     {
                         "mode":  "GRAPH",
@@ -79,8 +79,8 @@
                         "mrr":  0.275,
                         "ndcg":  0.32,
                         "abstained":  2,
-                        "median":  21.9,
-                        "p95":  31.15
+                        "median":  23.16,
+                        "p95":  30.45
                     }
                 ]
 }

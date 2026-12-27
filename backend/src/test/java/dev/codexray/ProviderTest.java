@@ -42,11 +42,11 @@ class ProviderTest {
             var request=json.readTree(exchange.getRequestBody());
             boolean vector=path.endsWith("embeddings");
             var claim=new Grounding.Claim("The method invokes save.",1,"void run()");
-            var payload=vector?Map.of("object","list","model","embed","data",List.of(Map.of("index",0,"object","embedding","embedding",Collections.nCopies(256,0.5)))):
+            var payload=vector?Map.of("object","list","usage",Map.of("prompt_tokens",1,"total_tokens",1),"model","embed","data",List.of(Map.of("index",0,"object","embedding","embedding",Collections.nCopies(256,0.5)))):
                 Map.of("id","local","model","chat","object","chat.completion","created",1,"choices",List.of(Map.of("index",0,"finish_reason","stop","message",Map.of("role","assistant","content",json.writeValueAsString(claim)))));
             byte[] data=json.writeValueAsBytes(payload);
             boolean valid="Bearer local".equals(exchange.getRequestHeaders().getFirst("Authorization")) &&
-                (vector?request.path("dimensions").asInt()==256:request.path("messages").size()==2);
+                (vector?request.path("dimensions").asInt()==256&&"float".equals(request.path("encoding_format").asText()):request.path("messages").size()==2);
             exchange.getResponseHeaders().set("Content-Type","application/json");
             exchange.sendResponseHeaders(valid?200:400,data.length);
             exchange.getResponseBody().write(data);

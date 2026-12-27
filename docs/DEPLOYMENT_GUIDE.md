@@ -1,5 +1,5 @@
 # Configuration
-Run scripts/demo.ps1 before Compose. Copy .env.example to .env and generate unique long DB_PASSWORD and GRAPH_PASSWORD values. Run scripts/start.ps1 -Docker and scripts/stop.ps1 -Docker. Persistent volumes retain credentials on first initialization. Only the UI is published on loopback. Do not run native and Compose stacks together.
+Run scripts/demo.ps1 before Compose. Copy .env.example to .env and generate unique long DB_PASSWORD and GRAPH_PASSWORD values. Run scripts/start.ps1 -Docker and scripts/stop.ps1 -Docker. Persistent volumes retain credentials on first initialization. Only the UI is published on loopback. The default port is 5173. Set RAY_FRONTEND_PORT to a free port if needed. The verification script requests an ephemeral loopback port and checks the address again after restart. Run memory-intensive checks sequentially.
 
 For isolated verification use scripts/stores.ps1 pg or scripts/stores.ps1 graph. With adequate memory use scripts/stores.ps1 both. Test services have random names, fresh ephemeral volumes, generated credentials and dynamic loopback ports. The script stops only these containers. It invokes Docker directly. No Testcontainers dependency is needed.
 
@@ -22,3 +22,7 @@ Only after matching the key project ID in AI Studio and Cloud Billing, confirmin
 RAY_LOCAL_WORKSPACE can restrict indexing from the approved local root to a specific workspace UUID. Set it before allowing anyone else to register. Older imported snapshots must be deleted separately if access changes.
 
 Optional private GitHub imports require RAY_PRIVATE_REPO set to exactly owner/repo, RAY_PRIVATE_WORKSPACE set to one workspace UUID, and RAY_GITHUB_TOKEN supplied by the operator from a secret store. Use only an authorized repository and minimum read permissions. Requests are sent only to the fixed GitHub API origin without redirects. The adapter rejects cloud mode for this configured slug. The workspace administrator controls membership. No live private content was used in testing. Never place these values in Git or supply them through the browser.
+
+## Dependency transition
+
+The original public commit failed its hosted dependency scan. The candidate upgrades to Spring Boot 4.2.1, Spring AI 2.1.1 and MCP SDK 2.2.1. Spring AI now configures URLs, float embedding format, timeouts and zero SDK retries on the model options. The application retains a Jackson 2 mapper for stored evidence records. The provider contract test uses a loopback HTTP double with usage metadata. Earlier live Gemini evidence predates this client migration. Keep live calls paused until explicitly authorized. See the [Spring AI upgrade guide](https://docs.spring.io/spring-ai/reference/upgrading/spring-ai-2-0.html).

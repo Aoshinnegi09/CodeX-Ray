@@ -4,14 +4,10 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
 import org.springframework.ai.openai.*;
-import org.springframework.ai.openai.api.OpenAiApi;
 import org.springframework.ai.document.MetadataMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestClient;
-import org.springframework.retry.support.RetryTemplate;
 import org.springframework.web.server.ResponseStatusException;
 import static org.springframework.http.HttpStatus.*;
 
@@ -40,28 +36,22 @@ class Vectors {
             || !chatName.matches("[a-z0-9.-]{2,64}") || !embedding.matches("[a-z0-9.-]{2,64}"))
             throw new IllegalStateException("Check provider, credentials, approved commit and verified model names");
         version=provider+":"+embedding+":256";
-        var http=new SimpleClientHttpRequestFactory();
-        http.setConnectTimeout(4000);
-        http.setReadTimeout(15000);
-        var builder=OpenAiApi.builder().apiKey(key).restClientBuilder(RestClient.builder().requestFactory(http));
-        if(google)builder.baseUrl("https://generativelanguage.googleapis.com")
-            .completionsPath("/v1beta/openai/chat/completions").embeddingsPath("/v1beta/openai/embeddings");
+        String url=google?"https://generativelanguage.googleapis.com/v1beta/openai":"https://api.openai.com/v1";
         if(testUrl!=null){
             if(!testUrl.matches("http://127\\.0\\.0\\.1:[0-9]+"))throw new IllegalArgumentException();
-            builder.baseUrl(testUrl);
+            url=testUrl+(google?"/v1beta/openai":"/v1");
         }
-        var api=builder.build();
-        var once=RetryTemplate.builder().maxAttempts(1).build();
-        model=new OpenAiEmbeddingModel(api,MetadataMode.NONE,
-            OpenAiEmbeddingOptions.builder().model(embedding).dimensions(256).build(),once);
-        var format=new org.springframework.ai.openai.api.ResponseFormat();
-        format.setType(org.springframework.ai.openai.api.ResponseFormat.Type.JSON_OBJECT);
-        var options=OpenAiChatOptions.builder().model(chatName).responseFormat(format).maxTokens(384);
-        if(google && chatName.equals("gemini-3.1-flash-lite")) options.reasoningEffort("minimal");
-        chat=OpenAiChatModel.builder().openAiApi(api).retryTemplate(once)
-            .defaultOptions(options.build()).build();
+        var timeout=java.time.Duration.ofSeconds(15);
+        model=OpenAiEmbeddingModel.builder().metadataMode(MetadataMode.NONE)
+            .options(OpenAiEmbeddingOptions.builder().baseUrl(url).apiKey(key).timeout(timeout).maxRetries(0)
+                .model(embedding).encodingFormat(OpenAiEmbeddingOptions.EncodingFormat.FLOAT).dimensions(256).build()).build();
+        var format=new OpenAiChatModel.ResponseFormat();
+        format.setType(OpenAiChatModel.ResponseFormat.Type.JSON_OBJECT);
+        var options=OpenAiChatOptions.builder().baseUrl(url).apiKey(key).timeout(timeout).maxRetries(0)
+            .model(chatName).responseFormat(format).maxTokens(384);
+        if(google && chatName.equals("gemini-3.1-flash-lite"))options.reasoningEffort("minimal");
+        chat=OpenAiChatModel.builder().options(options.build()).build();
     }
-
     void authorize(String revision){
         if(model!=null&&!approved.equals(revision)) throw new ResponseStatusException(FORBIDDEN,"Unapproved snapshot");
     }

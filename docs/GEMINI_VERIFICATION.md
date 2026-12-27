@@ -16,3 +16,7 @@ The runner read only src/OrderService.java at committed fixture revision cf09325
 The model explained that a nonpositive quantity throws IllegalArgumentException. The returned quote matched the source text, including the comparison and exception type. The explanation was checked separately against that branch. The server assigns the path and range from the selected source. This verifies one example only. The manual harness compares two method embeddings in Java and passes the winning excerpt to the model. It does not benchmark the full SQL or graph pipeline with real embeddings. The offline test suite has separate synthetic vectors and a separate HTTP contract stub.
 
 For deliberate manual reproduction see DEPLOYMENT_GUIDE.md. Check free-tier status afresh before any repeat. Do not save credentials in source, command arguments, screenshots or reports.
+
+## Later study
+
+See [the three-question comparison and incomplete planner test](RELEASE.md). Live requests are paused. The successful single answer described above belongs to the earlier run.

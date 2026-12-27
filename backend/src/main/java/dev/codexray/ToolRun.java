@@ -6,7 +6,7 @@ import io.modelcontextprotocol.client.transport.HttpClientStreamableHttpTranspor
 import io.modelcontextprotocol.spec.McpSchema;
 import java.util.*;
 import java.util.concurrent.Semaphore;
-import org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext;
+import org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -41,7 +41,7 @@ class ToolRun {
         try {
             String local="http://127.0.0.1:"+server.getWebServer().getPort();
             var transport=HttpClientStreamableHttpTransport.builder(local).endpoint("/mcp").openConnectionOnStartup(false)
-                .customizeRequest(r->r.header("Authorization",auth)).build();
+                .requestBuilder(java.net.http.HttpRequest.newBuilder().header("Authorization",auth)).build();
             try(var client=McpClient.sync(transport).requestTimeout(java.time.Duration.ofSeconds(18)).build()){
                 client.initialize();
                 if(client.listTools().tools().stream().noneMatch(t->t.name().equals(tool)))throw new IllegalStateException();

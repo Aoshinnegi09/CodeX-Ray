@@ -27,3 +27,8 @@ See IMPACT.md for /impact and /changes. On upgraded installations refresh reposi
 GET /evaluation returns the packaged offline benchmark measurements. Run scripts/benchmark.ps1 followed by scripts/publish-metrics.ps1 and rebuild the jar to refresh them. No live model calls are triggered by viewing results.
 
 GET /repos/{id}/review combines the latest indexed change manifest, up to eight changed method impact reports and regression suggestions. GET /repos/{id}/controls returns the names of recognized Spring/Jakarta security annotations, with a source path and declaration line. It exposes declarations including class-level annotations inherited by the displayed methods. Runtime enforcement and missing controls are outside this check.
+
+## Release endpoints
+
+- GET /api/v1/repos/{head}/review/{base} compares indexed tips and includes a bounded checklist. Both IDs must belong to the workspace.
+- POST /api/v1/repos/{id}/agent requires ADMIN or MEMBER, an approved commit and a configured provider. See [payload and limits](RELEASE.md). Offline requests return 503. Invalid input returns 400. Scope mismatches return 404. A changed revision returns 409. Timeouts can return 504.

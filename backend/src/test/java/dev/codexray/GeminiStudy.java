@@ -5,7 +5,7 @@ import java.nio.file.*;
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.treewalk.TreeWalk;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext;
+import org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext;
 
 /** Opt-in only. No provider config or imported code is loaded into the server. */
 public class GeminiStudy {

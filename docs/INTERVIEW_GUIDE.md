@@ -208,3 +208,15 @@ Spend the first minute on the two-minute explanation's order flow. In minute two
 **99. What does CI attempt?** Maven verification, npm build, combined database checks, image builds and a filesystem scan.
 
 **100. How would you scale to thousands of repositories?** Use leased jobs, indexed candidate selection, tenant quotas and measured ANN recall.
+
+## Release questions
+
+**101. How do I demonstrate tool choice?** Show Agent.choose, then JourneyTest. A scripted model returns different actions, the server checks a workflow allowlist and the loopback MCP server executes them. The second prompt includes counts. The real Gemini planner run stopped before a trace was available.
+
+**102. What can a malicious comment influence?** It can bias a generated explanation. Tool selection receives a symbol and counts only. The host fixes authority and arguments. Exact quotes help check evidence but cannot prove that the interpretation follows.
+
+**103. How does a branch review differ from a GitHub PR diff?** Two stored manifests provide before and after lines and method digests. A PR may compare against a merge base, so unrelated base changes may appear here.
+
+**104. Why can the graph disagree with impact?** Graph projection expands method names. Static impact considers declared receivers, parent types and argument hints. Neither observes proxy dispatch. Demonstrate the interface test before discussing dynamic beans.
+
+**105. What did real embeddings improve?** The small three-way study found no measured accuracy gain. It broke a lexical tie. Report the denominator, the order-based tie break, the latency and the unfinished generation stage.

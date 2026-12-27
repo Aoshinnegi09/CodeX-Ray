@@ -6,6 +6,8 @@ $saveDb=$env:DB_PASSWORD
 $saveGraph=$env:GRAPH_PASSWORD
 $env:DB_PASSWORD=[guid]::NewGuid().ToString('N')
 $env:GRAPH_PASSWORD=[guid]::NewGuid().ToString('N')
+$savedPort=$env:RAY_FRONTEND_PORT
+$env:RAY_FRONTEND_PORT='0'
 $started=$false
 try {
     & "$PSScriptRoot/demo.ps1"
@@ -16,7 +18,9 @@ try {
     $started=$true
     docker compose -p $project up --no-build -d --wait --wait-timeout 210
     if($LASTEXITCODE){throw 'Check service readiness'}
-    $base='http://127.0.0.1:5173/api/v1'
+    $endpoint=docker compose -p $project port frontend 8080
+    if($endpoint -notmatch '^127\.0\.0\.1:\d+$'){throw 'Invalid local endpoint'}
+    $base="http://$endpoint/api/v1"
     $body=@{login=[guid]::NewGuid().ToString();password=[guid]::NewGuid().ToString()} | ConvertTo-Json
     $session=Invoke-RestMethod "$base/register" -Method Post -ContentType application/json -Body $body
     $headers=@{Authorization="Bearer "+$session.token}
@@ -50,6 +54,9 @@ try {
     if($LASTEXITCODE){throw 'Stop failed'}
     docker compose -p $project up --no-build -d --wait --wait-timeout 210
     if($LASTEXITCODE){throw 'Restart failed'}
+    $endpoint=docker compose -p $project port frontend 8080
+    if($endpoint -notmatch '^127\.0\.0\.1:\d+$'){throw 'Invalid local endpoint'}
+    $base="http://$endpoint/api/v1"
     $after=Invoke-RestMethod "$base/repos/$id/search?q=createOrder" -Headers $headers
     $history=Invoke-RestMethod "$base/repos/$id/threads/$thread" -Headers $headers
     if($before -ne $after.commit -or $after.uncertainty -notmatch 'Neo4j \+ local' -or !$history.Count){throw 'Persistence failed'}
@@ -59,6 +66,7 @@ try {
     Write-Output 'PASS PostgreSQL index, Neo4j neighbor, two-hop impact, MCP review, SSE and deletion'
 } finally {
     if($started){docker compose -p $project down --volumes}
+    $env:RAY_FRONTEND_PORT=$savedPort
     $env:DB_PASSWORD=$saveDb
     $env:GRAPH_PASSWORD=$saveGraph
     Pop-Location

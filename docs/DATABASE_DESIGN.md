@@ -6,3 +6,5 @@ Back up a stopped native instance by copying backend/data to encrypted storage. 
 V5 adds projection retry scheduling. V6 creates an HNSW cosine index only on PostgreSQL. The production query currently uses exact scoped ranking. V7 stores file snapshots and run events. Both cascade on repository deletion. Refresh pre-V7 indexes before using the source viewer or /ask.
 
 V8 introduces workspace membership and per-session scope. The same migration adds one prior commit manifest per repository. V9 tracks analyzed Git files and stores declaration metadata. V10 adds conversation rows and optional message-to-thread links. Deleting a repository cascades through indexed content, history and derived metadata.
+
+V11 marks existing file analysis stale for refresh. PostgreSQL applied all eleven migrations on an empty live database. Projection jobs carry a repository and optional revision. A failed write schedules another attempt after 30 seconds. Deletion uses a tombstone. The graph worker replaces one repository at a time and acknowledges the matching queued revision. Reads check both repository and revision. See [release tests](RELEASE.md) for restart evidence.
