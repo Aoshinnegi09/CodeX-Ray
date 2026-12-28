@@ -1,3 +1,11 @@
+## Interactive dependency graph · 28 December 2026
+
+- React Flow 12.12.1 renders indexed definitions, upstream callers and outgoing calls from the existing impact API. The interface retains Text mode, the regression checklist and the commit-scoped source viewer. See [impact guide](docs/IMPACT.md).
+- Windows Java 21 Maven verify passed 28 tests, zero failures, errors or skips. A stale compiled class caused the initial run to fail. A separate build in .cache/graph-run used a fresh target, the same sources and evaluation fixtures, without shutting down the running workspace.
+- Strict TypeScript and Vite production build passed. The graph is a separate on-demand bundle of approximately 63 KB compressed JavaScript and 4 KB compressed CSS. Vite ignored React Flow's module-level use client directive.
+- The Chrome journey passed against the production preview and an isolated offline H2 server. It verified directional edge markers, one-to-four-hop filtering, pan, zoom, fit, fullscreen source navigation, visible card bounds at desktop and mobile widths, declaration and call-line links, method reanalysis, the no-match state, text mode, MCP review, conversations and deletion.
+- Screenshots use the indexed order fixture. The repository role is styled but inherited framework methods without indexed definitions do not appear in this sample. No backend code, external model calls or live database changes were required.
+
 # Release candidate · 28 December 2026
 
 [Technical results and limitations](docs/RELEASE.md) supersede older checkpoint notes.

@@ -27,6 +27,9 @@ function App(){
  const admin=active?.permission==='ADMIN'
  const viewerOnly=active?.permission==='VIEWER'
  function analyze(target:string){
+   setImpact(undefined)
+   show(undefined)
+   setPlan(undefined)
    run(async()=>{const r=await api<Report>('repos/'+id+'/impact?'+new URLSearchParams({target}));show(undefined);setImpact(r)})
  }
  const repo=repos.find(r=>r.id===id)
@@ -136,10 +139,11 @@ function App(){
      const review=await api<{sources:Answer,suggestions:string[]}>('repos/'+id+'/ask','POST',{query:params.get('q')})
      show({...review.sources,suggestions:review.suggestions})
    }else show(await api<Answer>('repos/'+id+'/search?'+params))})
- }}><input name="q" aria-label="Source query" defaultValue="createOrder" maxLength={500} required/>
+ }} className="source-search"><input name="q" aria-label="Source query" defaultValue="createOrder" maxLength={500} required/>
  <select aria-label="Retrieval mode" name="mode">{['GRAPH','HYBRID','KEYWORD','VECTOR'].map(m=><option key={m}>{m}</option>)}<option value="IMPACT">Change impact</option>{!viewerOnly&&<option value="REVIEW">Ask & save via MCP</option>}{!viewerOnly&&['DEBUG','ARCHITECTURE','IMPACT','SECURITY','TEST'].map(w=><option key={w} value={'agent-'+w}>Cloud planner · {w} (symbol only)</option>)}</select> <button className="primary" disabled={busy||!repo.revision}>Search</button></form></section>
+ {busy&&!answer&&!impact&&repo?.revision&&<p role="status">Loading repository data…</p>}
  {plan&&<section><h2>Agent trace</h2>{plan.trace.map(s=><details key={s.tool}><summary>{s.tool} · {s.millis} ms</summary><pre>{JSON.stringify(s.result,null,2)}</pre></details>)}<pre>{JSON.stringify(plan.review,null,2)}</pre></section>}
- {impact&&<Impact key={impact.target} report={impact} onSelect={analyze} onOpen={site=>openSource(site,impact.commit)}/>}
+ {impact&&<Impact busy={busy} error={error} key={impact.target} report={impact} onSelect={analyze} onOpen={site=>openSource(site,impact.commit)}/>}
  {answer&&<><h2>{answer.answer}</h2><p>{answer.uncertainty}</p><small>COMMIT {answer.commit.slice(0,12)}</small>
  {answer.suggestions?.map((s,i)=><pre key={i}>{s}</pre>)}{answer.inferred.length>0&&<section><small>INFERRED CALLS · SELECT A SYMBOL</small>
  {answer.inferred.map(path=><div className="edge" key={path}>{path.split(' → ').map((name,i)=>{

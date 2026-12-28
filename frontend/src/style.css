@@ -5,3 +5,27 @@ dialog{color:#dfefff;background:#18202e;border:1px solid #586782;border-radius:1
 .metrics{padding:12px 16px;border:1px solid #303b4d;border-radius:10px;margin-bottom:18px}.table-scroll{overflow:auto}.metrics table{border-collapse:collapse;width:100%;margin-top:12px;text-align:left;font-variant-numeric:tabular-nums}.metrics th,.metrics td{padding:10px;border-bottom:1px solid #303b4d;white-space:nowrap}.metrics th{font-size:13px;color:#aabace}
 select,button{max-width:100%}summary,button{overflow-wrap:anywhere}
 @media(max-width:540px){main{padding:0 12px}header{gap:10px;padding:12px}form select{width:100%;margin-bottom:10px}aside{padding:16px}}
+body {margin:0}
+header {background:#131d29}
+main {max-width:1320px;margin:32px auto}
+main>h1 {margin:0 0 16px}
+aside h3,.impact h3 {font-size:17px;letter-spacing:-.015em}
+aside .branch.active {background:#162f32}
+.source-search {display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,29%) auto;gap:10px;align-items:center}
+.source-search input,.source-search select {margin:0;min-width:0}
+.impact-heading,.impact-switch {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.impact-heading>div {min-width:0}
+.impact-heading h2 {margin:4px 0}
+.priority {border-radius:20px;padding:5px 12px;font-size:13px;font-weight:650;background:#29384c}
+.priority.HIGH {color:#ffbaa8;background:#492b2a}
+.priority.MEDIUM {color:#ffd592;background:#413420}
+.priority.LOW {color:#8eead0;background:#193b38}
+.impact-switch {margin:18px 0 12px;font-size:13px;color:#afc1d6}
+.impact-switch [role=group] {background:#101823;border-radius:9px;padding:4px}
+.impact-switch button {border:0;padding:6px 16px;color:#bdcde2}
+.impact-switch [aria-pressed=true] {background:#24504e;color:#9ff5df}
+.impact .resolution {font-size:13px}
+.impact>label {display:block;overflow-wrap:anywhere}
+button:focus-visible,summary:focus-visible {outline:2px solid #7cdec7;outline-offset:3px}
+@media(max-width:940px){.source-search {grid-template-columns:1fr auto}.source-search input {grid-column:1/-1}}
+@media(max-width:540px){.impact {padding:12px}.source-search select {margin:0}.layout aside {margin-bottom:18px}}

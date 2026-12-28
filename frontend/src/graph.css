@@ -1,0 +1,108 @@
+/* The call graph has its own viewport. Keep global form styles outside its controls. */
+.dependency-panel {
+  --amber:#f7b965;
+  --mint:#67e4c5;
+  --violet:#b6a4ff;
+  border:1px solid #354559;
+  border-radius:12px;
+  background:#101924;
+  overflow:hidden;
+}
+.graph-tools,.graph-key,.graph-info,.call-lines,.graph-tools label {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.graph-tools,.graph-info,.call-lines,.graph-key {padding:12px 16px}
+.graph-tools strong {font-size:15px;margin-right:auto}
+.graph-tools label {font-size:13px;gap:8px}
+.graph-tools output {color:var(--mint);font-weight:700}
+.graph-tools input {width:95px;margin:0}
+.graph-tools button,.graph-info button,.call-lines button {font-size:13px;padding:6px 10px}
+.flow-frame {
+  height:clamp(365px,48vh,560px);
+  border-block:1px solid #304154;
+  background:radial-gradient(ellipse at 50% 50%,#142637,#0b121b 78%);
+}
+.flow-frame .react-flow.dark {
+  --xy-background-color:transparent;
+  --xy-controls-button-background-color:#1c2939;
+  --xy-controls-button-background-color-hover:#314861;
+  --xy-controls-button-color:#dce7fa;
+  --xy-controls-button-border-color:#35485e;
+}
+.flow-frame .react-flow__controls {border:1px solid #35485e;border-radius:9px;overflow:hidden}
+.flow-frame .react-flow__controls-button {width:32px;height:32px;border-radius:0}
+.flow-frame .react-flow__handle {background:#92abc2;width:7px;height:7px;border:1px solid #0e1926}
+.flow-frame .react-flow__node-method {width:232px;cursor:default}
+.method-card {
+  pointer-events:auto;
+  --role:#b9ccde;
+  --relation:var(--amber);
+  width:100%;
+  height:108px;
+  display:grid;
+  gap:5px;
+  text-align:left;
+  padding:12px 14px;
+  border:1px solid #52647c;
+  border-left:4px solid var(--role);
+  background:linear-gradient(115deg,#1c2c3f,#172433);
+  border-radius:12px;
+  box-shadow:0 6px 16px #050a1344;
+}
+.method-card.Service {--role:#87baff}
+.method-card.Controller {--role:#ff9faa}
+.method-card.Repository {--role:#cbadff}
+.method-card.Test {--role:#e6cf75}
+.method-card.downstream {--relation:var(--violet);border-color:#7266a2;border-left-color:var(--role)}
+.method-card.affected {border-color:#9d7546;border-left-color:var(--role)}
+.method-card.root {
+  --relation:var(--mint);
+  background:linear-gradient(115deg,#164039,#163238);
+  border-color:var(--mint);
+  box-shadow:0 0 0 4px #67e4c522,0 8px 26px #07121499;
+}
+.method-card:hover,.method-card:focus-visible {outline:2px solid #eef6ff;outline-offset:3px}
+.method-meta {display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--relation)}
+.method-meta b {color:var(--role);letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.method-card code,.method-file {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.method-card code {font:bold 15px/1.5 Consolas,monospace;color:#f4f8fe}
+.method-file {color:#b5c7da;font:12px/1.5 Consolas,monospace}
+.graph-key {color:#b1c3d6;font-size:12px;gap:8px 18px;border-bottom:1px solid #2b3a4d}
+.graph-key span:first-child {margin-right:auto}
+.graph-key span:not(:first-child)::before {content:'';display:inline-block;background:currentColor;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.graph-key .up {color:var(--amber)}
+.graph-key .current {color:var(--mint)}
+.graph-key .down {color:var(--violet)}
+.graph-info>div {min-width:0;flex:1 1 210px;overflow-wrap:anywhere}
+.graph-info code {display:block;font-size:14px}
+.graph-info .citation {padding:0;background:none;border:0}
+.call-lines {padding-top:0;color:#adbed0;font-size:13px}
+.call-lines button {padding:2px 7px}
+.dependency-panel>p {margin-inline:16px}
+.graph-dialog {
+  margin:0;
+  padding:0;
+  border:none;
+  width:100vw;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  border-radius:0;
+}
+.graph-dialog .dependency-panel {min-height:100%;display:flex;flex-direction:column;border-radius:0}
+.graph-dialog .flow-frame {flex:1 0 360px;height:auto;position:relative}
+.graph-dialog .flow-frame>.react-flow {position:absolute!important;inset:0}
+body:has(.graph-dialog[open]) {overflow:hidden}
+@media(max-width:640px) {
+  .graph-tools,.graph-info,.graph-key {padding:10px}
+  .graph-tools label {order:3;width:100%}
+  .graph-tools input {flex:1}
+  .graph-key span:first-child {width:100%}
+  .flow-frame {height:480px}
+}
+.zoom-level {display:block;font:10px/24px Consolas,monospace;text-align:center;background:#1c2939;color:#cedbea}
+.flow-frame .react-flow__controls-button {width:40px;height:36px}
+@media(max-width:640px){.flow-frame .react-flow__controls {flex-direction:row;left:auto;right:0;bottom:12px}.zoom-level {min-width:40px;line-height:36px}}

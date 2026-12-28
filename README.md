@@ -44,7 +44,7 @@ Read [test results](TEST_REPORT.md), [measurements](BENCHMARKS.md), [Windows hel
 The previous combined integration test exercised PostgreSQL with pgvector and Neo4j. The 28-test Windows suite covered 870 of 1,032 lines and 572 of 834 branches. Keyword retrieval outperformed hybrid on the backend questions. A [controlled live Gemini run](docs/GEMINI_VERIFICATION.md) ranked the validation method above a lookup and produced a source-checked answer. Follow [the optional provider guide](docs/DEPLOYMENT_GUIDE.md) and keep the default offline mode until cost and data handling are approved. See [live demo](docs/DEMO_SCRIPT.md), [interview practice](docs/INTERVIEW_GUIDE.md) and [portfolio claims](docs/RESUME_BULLETS.md).
 
 ## Follow a change
-Search for validateQuantity using Change impact. Open a caller line to verify the link, or index another branch and compare it with the selected head. The cloud planner offers five workflows with two model-selected MCP calls. Its orchestration passed with a local provider double. Live tool selection remains unverified.
+Choose **Change impact** and search for `createOrder` to see upstream callers and direct dependencies. Click a method to open its indexed source. Try `validateQuantity` and adjust the maximum hops to follow indirect callers. [Graph controls and mobile example](docs/IMPACT.md#explore-the-call-graph) include the text view and source citation workflow. You can also index another branch and compare it with the selected head. The cloud planner offers five workflows with two model-selected MCP calls. Its orchestration passed with a local provider double. Live tool selection remains unverified.
 
 ![Callers and source evidence](docs/impact.png)
 
